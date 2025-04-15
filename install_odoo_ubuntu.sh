@@ -144,6 +144,22 @@ echo -e "\n=========== Create Log directory ================"
 sudo mkdir /var/log/$OE_USER
 sudo chown -R $OE_USER:$OE_USER /var/log/$OE_USER
 
+echo -e "=== Create Log directory ... ==="
+sudo mkdir /var/log/$OE_USER
+sudo chown -R $OE_USER:$OE_USER /var/log/$OE_USER
+
+# Create custom addons directory
+echo "Creating custom addons directory..."
+sudo mkdir $OE_HOME/custom
+sudo mkdir $OE_HOME/custom/addons
+cd /usr/src/
+sudo git clone https://github.com/hrmuwanika/odooapps18.git
+cp -rf odooapps18/* $OE_HOME/custom/addons
+
+echo "Creating enterprise addons directory..."
+sudo mkdir $OE_HOME/enterprise
+sudo mkdir $OE_HOME/enterprise/addons
+
 #--------------------------------------------------
 # Install Odoo from source
 #--------------------------------------------------
